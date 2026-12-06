@@ -352,19 +352,19 @@ export default function WholeHomeClient({ userId, profile: initialProfile, total
           </div>
           <div className="grid grid-cols-4 gap-2 text-center mb-2">
             <div>
-              <p className="text-lg font-bold">{weeklyReport.totalMinutes > 0 ? `${Math.floor(weeklyReport.totalMinutes / 60)}h${weeklyReport.totalMinutes % 60}m` : "0m"}</p>
+              <p className="text-lg font-bold ryutter-tabular">{weeklyReport.totalMinutes > 0 ? `${Math.floor(weeklyReport.totalMinutes / 60)}h${weeklyReport.totalMinutes % 60}m` : "0m"}</p>
               <p className="text-[10px] text-indigo-200">勉強時間</p>
             </div>
             <div>
-              <p className="text-lg font-bold">{weeklyReport.postCount}</p>
+              <p className="text-lg font-bold ryutter-tabular">{weeklyReport.postCount}</p>
               <p className="text-[10px] text-indigo-200">投稿数</p>
             </div>
             <div>
-              <p className="text-lg font-bold">{weeklyReport.habitRate}%</p>
+              <p className="text-lg font-bold ryutter-tabular">{weeklyReport.habitRate}%</p>
               <p className="text-[10px] text-indigo-200">習慣達成</p>
             </div>
             <div>
-              <p className="text-lg font-bold">{weeklyReport.textbookPages}</p>
+              <p className="text-lg font-bold ryutter-tabular">{weeklyReport.textbookPages}</p>
               <p className="text-[10px] text-indigo-200">進捗P</p>
             </div>
           </div>
@@ -407,7 +407,7 @@ export default function WholeHomeClient({ userId, profile: initialProfile, total
           </div>
         </div>
       )}
-      <div className="mx-4 mb-3 rounded-xl bg-slate-800 p-1.5"><div className="flex"><button onClick={() => changeFeed("all")} className={`flex-1 rounded-lg py-2 text-xs font-bold ${feedFilter === "all" ? "bg-blue-500 text-white" : "text-slate-300"}`}>すべて</button><button onClick={() => changeFeed("recruitment")} className={`relative flex-1 rounded-lg py-2 text-xs font-bold ${feedFilter === "recruitment" ? "bg-amber-500 text-white" : "text-slate-300"}`}>📣 募集だけ{unreadRecruitments > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-black text-white">{unreadRecruitments}</span>}</button><button onClick={() => changeFeed("activity")} className={`relative flex-1 rounded-lg py-2 text-xs font-bold ${feedFilter === "activity" ? "bg-emerald-500 text-white" : "text-slate-300"}`}>⚡ 活動だけ{unreadActivities > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-black text-white">{unreadActivities}</span>}</button></div></div>
+      <div className="mx-4 mb-3 rounded-xl bg-slate-800 p-1.5"><div className="flex"><button onClick={() => changeFeed("all")} aria-pressed={feedFilter === "all"} className={`flex-1 rounded-lg py-2 text-xs font-bold ${feedFilter === "all" ? "bg-blue-500 text-white" : "text-slate-300"}`}>すべて</button><button onClick={() => changeFeed("recruitment")} aria-pressed={feedFilter === "recruitment"} className={`relative flex-1 rounded-lg py-2 text-xs font-bold ${feedFilter === "recruitment" ? "bg-amber-500 text-white" : "text-slate-300"}`}>📣 募集だけ{unreadRecruitments > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-black text-white">{unreadRecruitments}</span>}</button><button onClick={() => changeFeed("activity")} aria-pressed={feedFilter === "activity"} className={`relative flex-1 rounded-lg py-2 text-xs font-bold ${feedFilter === "activity" ? "bg-emerald-500 text-white" : "text-slate-300"}`}>⚡ 活動だけ{unreadActivities > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-black text-white">{unreadActivities}</span>}</button></div></div>
       {feedFilter === "all" && <a href="/pro" className="relative mx-4 mb-4 block overflow-hidden rounded-2xl border border-violet-300 bg-gradient-to-br from-violet-700 via-fuchsia-600 to-pink-500 p-4 text-white no-underline shadow-lg">
         <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/15" />
         <div className="relative flex items-start gap-3">

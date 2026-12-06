@@ -22,7 +22,7 @@ export default function StatsCards({ profile, totalMinutes, goalMinutes, totalWo
   return (
     <div className="mx-4 mb-3 space-y-3">
       {(totalMinutes > 0 || totalWorkoutMinutes > 0) && (
-        <div className={`relative p-4 rounded-xl text-white text-center shadow-sm border ${
+        <div className={`relative ryutter-corner-card p-4 rounded-xl text-white text-center shadow-sm border ${
           showWorkout
             ? "bg-gradient-to-r from-pink-900 to-pink-700 border-pink-400"
             : "bg-gradient-to-r from-blue-900 to-blue-700 border-blue-400"
@@ -46,14 +46,14 @@ export default function StatsCards({ profile, totalMinutes, goalMinutes, totalWo
           <p className={`text-sm mt-3 ${showWorkout ? "text-pink-200" : "text-blue-200"}`}>
             {showWorkout ? "総筋トレ時間" : "総勉強時間"}
           </p>
-          <p className="text-2xl font-bold">{fmtTime(displayMinutes)}</p>
+          <p className="text-2xl font-bold ryutter-tabular">{fmtTime(displayMinutes)}</p>
         </div>
       )}
       {profile?.target_date && profile?.target_minutes > 0 && !isTargetExpired && (
-        <div className="p-4 rounded-xl bg-gradient-to-r from-gray-900 to-gray-800 text-white border border-yellow-600 text-center shadow-sm">
+        <div className="relative ryutter-corner-card p-4 rounded-xl bg-gradient-to-r from-gray-900 to-gray-800 text-white border border-yellow-600 text-center shadow-sm">
           <h4 className="text-yellow-500 m-0 mb-2"><i className="fas fa-bullseye" /> {profile.target_date} までの目標</h4>
           <p className="text-sm text-gray-400">目標合計 {fmtTime(profile.target_minutes)}</p>
-          <p className="text-lg text-yellow-400 font-bold mt-1">あと {fmtTime(Math.max(0, profile.target_minutes - goalMinutes))}</p>
+          <p className="text-lg text-yellow-400 font-bold mt-1 ryutter-tabular">あと {fmtTime(Math.max(0, profile.target_minutes - goalMinutes))}</p>
         </div>
       )}
     </div>

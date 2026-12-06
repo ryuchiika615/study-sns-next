@@ -42,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <div aria-hidden="true" className="ryutter-scanlines" />
         <meta name="mobile-web-app-capable" content="yes" />
         <ThemeProvider>
           <ToastProvider>{children}</ToastProvider>
