@@ -445,3 +445,39 @@ html.dark .pomodoro-label {
     font-size: 0.85em;
   }
 }
+
+/* ===== Nyu UI upgrade 2026-12-06: TORA風モノクロHUD・見た目のみ ===== */
+/* 既存のテーマ・称号アニメ・ガラスナビは変更しない。追加のみ。 */
+:root { --ryutter-hud-font: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+.ryutter-hud { font-family: var(--ryutter-hud-font); letter-spacing: .08em; }
+.ryutter-tabular { font-variant-numeric: tabular-nums; }
+
+/* スキャンライン＋ビネット（TORA風）。操作を妨げない。 */
+.ryutter-scanlines { position: fixed; inset: 0; z-index: 70; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 120px rgba(0,0,0,.28); }
+
+/* コーナーマーク付きカード（L字・2隅） */
+.ryutter-corner-card { position: relative; }
+.ryutter-corner-card::before, .ryutter-corner-card::after { content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none; opacity: .55; z-index: 2; }
+.ryutter-corner-card::before { top: 6px; left: 6px; border-top: 2px solid #94a3b8; border-left: 2px solid #94a3b8; }
+.ryutter-corner-card::after { bottom: 6px; right: 6px; border-bottom: 2px solid #94a3b8; border-right: 2px solid #94a3b8; }
+
+/* 投稿カード：ほんのり浮く＋入場フェード（既存の .post-card を壊さない） */
+.post-card { transition: transform .18s ease, box-shadow .18s ease; animation: ryutterCardIn .35s ease-out both; }
+.post-card:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(15,23,42,.10); }
+.post-card:focus-within { box-shadow: 0 0 0 2px var(--ring-focus); }
+@keyframes ryutterCardIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* 下部ナビ：アクティブ項目の下に小さなドット */
+.bottom-nav a.active::after, .bottom-nav button.active::after { content: ""; display: block; width: 4px; height: 4px; border-radius: 999px; background: #fff; margin-top: 1px; }
+
+/* キーボード操作のフォーカスを見える化 */
+:focus-visible { outline: 2px solid var(--ring-focus); outline-offset: 2px; }
+
+/* 動きを減らしたい人向け：装飾アニメを止める */
+@media (prefers-reduced-motion: reduce) {
+  .post-card { animation: none; }
+  .page-enter { animation: none; }
+  .LR, .XR, .UR, .SSR { animation: none; }
+  .avatar-frame.XR { animation: none; }
+  .avatar-frame.XR[data-icon]::after { animation: none; }
+}

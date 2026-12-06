@@ -41,7 +41,7 @@ const moreItems = [
       {primaryItems.map((item) => {
         const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
         return (
-          <Link key={item.href} href={item.href}
+          <Link key={item.href} href={item.href} aria-current={isActive ? "page" : undefined}
             className={`nav-item group ${isActive ? "active" : ""}`}>
             <div className="relative">
               <i className={`fas ${item.icon} ${isActive ? "scale-110" : ""}`}
@@ -51,7 +51,7 @@ const moreItems = [
           </Link>
         );
       })}
-      <button type="button" onClick={() => setMoreOpen((open) => !open)} className={`nav-item ${isMoreActive || moreOpen ? "active" : ""}`} aria-expanded={moreOpen}>
+      <button type="button" onClick={() => setMoreOpen((open) => !open)} className={`nav-item ${isMoreActive || moreOpen ? "active" : ""}`} aria-expanded={moreOpen} aria-current={isMoreActive ? "page" : undefined}>
         <i className={`fas fa-ellipsis-h ${moreOpen ? "scale-110" : ""}`} style={!isMoreActive && !moreOpen ? { color: "#cbd5e1" } : undefined} />
         <span className="nav-label">{label("その他", "More")}</span>
       </button>

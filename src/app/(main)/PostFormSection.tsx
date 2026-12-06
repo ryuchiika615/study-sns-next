@@ -261,7 +261,7 @@ export default function PostFormSection({ userId, profile, groupId }: { userId: 
         </div>
       </div>
 
-      <div className={`bg-white rounded-xl shadow-sm border border-gray-100 ${groupId ? "" : "mx-4"} mb-4 overflow-hidden`}>
+      <div className={`ryutter-corner-card bg-white rounded-xl shadow-sm border border-gray-100 ${groupId ? "" : "mx-4"} mb-4 overflow-hidden`}>
         <div className="px-4 py-3 border-b border-gray-100">
           <div className="flex items-center justify-between gap-2"><h3 className="text-sm font-bold text-gray-500"><i className="far fa-edit mr-1.5" />{groupId ? "グループに投稿" : "新規リュイート"}</h3><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${groupId ? "bg-blue-50 text-blue-700" : "bg-amber-50 text-amber-700"}`}>{groupId ? "🔒 メンバー限定" : "🌍 全体公開"}</span></div>
           <p className="mt-1 text-[11px] text-gray-400">{groupId ? "このグループに参加している人だけが見られます。" : "知らない人に見せたくない投稿は、グループを開いてから投稿してください。"}</p>
